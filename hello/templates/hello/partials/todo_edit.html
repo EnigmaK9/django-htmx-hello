@@ -1,0 +1,43 @@
+{#
+  Inline edit — replaces the <li> when the user double-clicks a todo title.
+  Enter or blur saves. Escape reloads the list unchanged.
+#}
+<li
+  class="todo-item{% if todo.completed %} is-completed{% endif %}"
+  id="todo-{{ todo.pk }}"
+>
+  <span class="todo-check" style="cursor:default;">
+    {% if todo.completed %}&#10003;{% endif %}
+  </span>
+
+  <div class="todo-content">
+    <form
+      hx-post="{% url 'hello:todo_edit' todo.pk %}"
+      hx-target="#todo-list"
+      hx-swap="outerHTML"
+      hx-trigger="submit, blur from:input"
+      hx-on::keydown="if(event.key==='Escape'){event.preventDefault();
+        htmx.ajax('GET','{% url 'hello:todo_list' %}',{target:'#todo-list',swap:'outerHTML'})}"
+    >
+      <input
+        class="todo-edit-input"
+        type="text"
+        name="title"
+        value="{{ todo.title }}"
+        maxlength="200"
+        autofocus
+      >
+    </form>
+  </div>
+
+  <div class="todo-actions">
+    <button
+      class="btn btn--ghost btn--icon"
+      hx-post="{% url 'hello:todo_delete' todo.pk %}"
+      hx-target="#todo-list"
+      hx-swap="outerHTML"
+      title="Delete"
+      aria-label="Delete"
+    >&times;</button>
+  </div>
+</li>

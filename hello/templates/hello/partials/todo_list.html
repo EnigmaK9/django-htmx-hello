@@ -1,0 +1,48 @@
+<div id="todo-list" class="todo-list-container">
+
+  {% if todos %}
+    {# --- All-done celebration --- #}
+    {% if completed_count == todos|length %}
+      <div class="empty-state empty-state--all-done">
+        <div class="empty-illustration">&#10003;</div>
+        <h3>All done!</h3>
+        <p>You've completed every task. Nice work.</p>
+      </div>
+    {% endif %}
+
+    <!-- progress bar -->
+    {% with total=todos|length %}
+      {% widthratio completed_count total 100 as pct %}
+      <div class="todo-progress">
+        <div class="todo-progress-bar" style="width:{{ pct }}%"></div>
+      </div>
+    {% endwith %}
+
+    <ul class="todo-items">
+      {% for todo in todos %}
+        {% include "hello/partials/todo_item.html" with todo=todo index=forloop.counter0 %}
+      {% endfor %}
+    </ul>
+
+    <div class="todo-footer">
+      <div class="todo-stats">
+        <span><strong>{{ todos|length }}</strong> total</span>
+        <span><strong>{{ completed_count }}</strong> done</span>
+      </div>
+      <button
+        class="btn btn--danger btn--sm"
+        hx-post="{% url 'hello:todo_clear_completed' %}"
+        hx-target="#todo-list"
+        hx-swap="outerHTML"
+      >Clear completed</button>
+    </div>
+
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-illustration">&#9744;</div>
+      <h3>No tasks yet</h3>
+      <p>Add your first task using the input above.</p>
+    </div>
+  {% endif %}
+
+</div>

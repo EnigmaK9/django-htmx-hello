@@ -1,0 +1,5 @@
+{# Combined response: todo list + toast via OOB swap.  Used by all CRUD views. #}
+{% include "hello/partials/todo_list.html" %}
+<div id="toast-container" hx-swap-oob="beforeend">
+  {% include "hello/partials/toast.html" with message=toast_message type=toast_type %}
+</div>

@@ -1,0 +1,43 @@
+<li
+  class="todo-item{% if todo.completed %} is-completed{% endif %}"
+  id="todo-{{ todo.pk }}"
+  style="--i:{{ index|default:0 }};"
+>
+
+  <!-- toggle checkbox -->
+  <button
+    class="todo-check"
+    hx-post="{% url 'hello:todo_toggle' todo.pk %}"
+    hx-target="#todo-list"
+    hx-swap="outerHTML"
+    title="Toggle complete"
+    aria-label="Toggle complete"
+  >{% if todo.completed %}&#10003;{% endif %}</button>
+
+  <!-- title + meta -->
+  <div class="todo-content">
+    <span
+      class="todo-title"
+      hx-get="{% url 'hello:todo_edit_form' todo.pk %}"
+      hx-target="#todo-{{ todo.pk }}"
+      hx-swap="outerHTML"
+      hx-trigger="dblclick"
+      title="Double-click to edit"
+      style="cursor:default;"
+    >{{ todo.title }}</span>
+    <span class="todo-meta">{{ todo.created_at|date:"M j, g:i a" }}</span>
+  </div>
+
+  <!-- delete -->
+  <div class="todo-actions">
+    <button
+      class="btn btn--ghost btn--icon"
+      hx-post="{% url 'hello:todo_delete' todo.pk %}"
+      hx-target="#todo-list"
+      hx-swap="outerHTML"
+      hx-confirm="Delete this task?"
+      title="Delete"
+      aria-label="Delete"
+    >&times;</button>
+  </div>
+</li>
